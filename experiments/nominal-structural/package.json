@@ -1,0 +1,8 @@
+{
+  "private": true,
+  "description": "名前的型と構造的型の加筆案の例を TypeScript と Quint で試す",
+  "devDependencies": {
+    "@informalsystems/quint": "0.34.0",
+    "typescript": "5.9.3"
+  }
+}
