@@ -1,0 +1,49 @@
+== int
+unsat
+== bv
+sat
+(
+  (define-fun x () (_ BitVec 8)
+    #x7f)
+)
+== euf
+unsat
+== arr
+unsat
+== dt
+unsat
+== lia
+unsat
+== lia2
+unsat
+== lra2
+sat
+(
+  (define-fun x () Real
+    (/ 1.0 2.0))
+)
+== euf-model
+sat
+(
+  ;; universe for U:
+  ;;   U!val!1 U!val!2 U!val!0 
+  ;; -----------
+  ;; definitions for universe elements:
+  (declare-fun U!val!1 () U)
+  (declare-fun U!val!2 () U)
+  (declare-fun U!val!0 () U)
+  ;; cardinality constraint:
+  (forall ((x U)) (or (= x U!val!1) (= x U!val!2) (= x U!val!0)))
+  ;; -----------
+  (define-fun c () U
+    U!val!0)
+  (define-fun d () U
+    U!val!2)
+  (define-fun a () U
+    U!val!0)
+  (define-fun b () U
+    U!val!1)
+  (define-fun f ((x!0 U)) U
+    U!val!1)
+)
+Z3 version 4.12.2 - 64 bit

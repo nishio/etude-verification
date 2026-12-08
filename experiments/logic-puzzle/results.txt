@@ -1,0 +1,11 @@
+# 2026-12-07 14:27 JST Lean leanprover/lean4:v4.36.0
+## Mystery.lean
+[(3, 0, 1, 1, 2), (3, 1, 1, 1, 2)]
+'killer_is_js' depends on axioms: [propext]
+time: 1.32 s
+## MysteryBV.lean
+'killer_is_js_bv' depends on axioms: [propext, Classical.choice, Quot.sound, killer_is_js_bv._native.bv_decide.ax_1_5]
+'vacuous_missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+time: 0.55 s
+## Scale.lean
+time: 10.14 s

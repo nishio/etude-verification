@@ -1,0 +1,296 @@
+experiments/bitblast-size/BitblastSize.lean:3:45: error: The prover found a counterexample, consider the following assignment:
+x = 255#8
+y = 255#8
+z = 254#8
+[Meta.Tactic.bv] ❌️ Preprocessing goal
+  [Meta.Tactic.bv] ✅️ Collected initial hypotheses
+    [Meta.Tactic.bv] ¬¬x + y = z
+  [Meta.Tactic.bv] Running preprocessing pipeline
+  [Meta.Tactic.bv] ❌️ Running pass: typeAnalysis
+    [Meta.Tactic.bv] Type analysis found structures: []
+    [Meta.Tactic.bv] Type analysis found enums: []
+    [Meta.Tactic.bv] Type analysis found matchers: []
+  [Meta.Tactic.bv] ❌️ Running pass: reductionPass
+  [Meta.Tactic.bv] ❌️ Running pass: structures
+  [Meta.Tactic.bv] ❌️ Running pass: enums
+  [Meta.Tactic.bv] ❌️ Running pass: intToBitVec
+  [Meta.Tactic.bv] ❌️ Running pass: rewriteRules
+    [Meta.Tactic.bv] ¬¬x + y = z  ==>  (x + y == z) = true
+    [Meta.Tactic.bv] ✅️ rewriteRules simproc statistics:
+  [Meta.Tactic.bv] ❌️ Running pass: andFlattening
+  [Meta.Tactic.bv] ❌️ Running pass: embeddedConstraintSubstitution
+    [Meta.Tactic.bv] Chose min depth at: 12
+  [Meta.Tactic.bv] Rerunning pipeline
+  [Meta.Tactic.bv] ❌️ Running pass: rewriteRules
+    [Meta.Tactic.bv] ✅️ rewriteRules simproc statistics:
+  [Meta.Tactic.bv] ❌️ Running pass: andFlattening
+  [Meta.Tactic.bv] ❌️ Running pass: embeddedConstraintSubstitution
+    [Meta.Tactic.bv] Chose min depth at: 12
+  [Meta.Tactic.bv] Pipeline reached a fixpoint
+[Meta.Tactic.bv] ✅️ Reflecting goal into BVLogicalExpr
+  [Meta.Tactic.bv] New atom of width 8, synthetic? false: x
+  [Meta.Tactic.bv] New atom of width 8, synthetic? false: y
+  [Meta.Tactic.bv] New atom of width 8, synthetic? false: z
+[Meta.Tactic.bv] Reflected bv logical expression: ((var0 + var1) == var2)
+[Meta.Tactic.bv] ✅️ Preparing LRAT reflection term
+  [Meta.Tactic.bv] ✅️ Bitblasting BVLogicalExpr to AIG
+  [Meta.Tactic.bv] AIG has 108 nodes.
+experiments/bitblast-size/BitblastSize.lean:4:45: error: The prover found a counterexample, consider the following assignment:
+x = 255#8
+y = 255#8
+z = 1#8
+[Meta.Tactic.bv] ❌️ Preprocessing goal
+  [Meta.Tactic.bv] ✅️ Collected initial hypotheses
+    [Meta.Tactic.bv] ¬¬x * y = z
+  [Meta.Tactic.bv] Running preprocessing pipeline
+  [Meta.Tactic.bv] ❌️ Running pass: typeAnalysis
+    [Meta.Tactic.bv] Type analysis found structures: []
+    [Meta.Tactic.bv] Type analysis found enums: []
+    [Meta.Tactic.bv] Type analysis found matchers: []
+  [Meta.Tactic.bv] ❌️ Running pass: reductionPass
+  [Meta.Tactic.bv] ❌️ Running pass: structures
+  [Meta.Tactic.bv] ❌️ Running pass: enums
+  [Meta.Tactic.bv] ❌️ Running pass: intToBitVec
+  [Meta.Tactic.bv] ❌️ Running pass: rewriteRules
+    [Meta.Tactic.bv] ¬¬x * y = z  ==>  (x * y == z) = true
+    [Meta.Tactic.bv] ✅️ rewriteRules simproc statistics:
+  [Meta.Tactic.bv] ❌️ Running pass: andFlattening
+  [Meta.Tactic.bv] ❌️ Running pass: embeddedConstraintSubstitution
+    [Meta.Tactic.bv] Chose min depth at: 12
+  [Meta.Tactic.bv] Rerunning pipeline
+  [Meta.Tactic.bv] ❌️ Running pass: rewriteRules
+    [Meta.Tactic.bv] ✅️ rewriteRules simproc statistics:
+  [Meta.Tactic.bv] ❌️ Running pass: andFlattening
+  [Meta.Tactic.bv] ❌️ Running pass: embeddedConstraintSubstitution
+    [Meta.Tactic.bv] Chose min depth at: 12
+  [Meta.Tactic.bv] Pipeline reached a fixpoint
+[Meta.Tactic.bv] ✅️ Reflecting goal into BVLogicalExpr
+  [Meta.Tactic.bv] New atom of width 8, synthetic? false: x
+  [Meta.Tactic.bv] New atom of width 8, synthetic? false: y
+  [Meta.Tactic.bv] New atom of width 8, synthetic? false: z
+[Meta.Tactic.bv] Reflected bv logical expression: ((var0 * var1) == var2)
+[Meta.Tactic.bv] ✅️ Preparing LRAT reflection term
+  [Meta.Tactic.bv] ✅️ Bitblasting BVLogicalExpr to AIG
+  [Meta.Tactic.bv] AIG has 400 nodes.
+experiments/bitblast-size/BitblastSize.lean:5:46: error: The prover found a counterexample, consider the following assignment:
+x = 65535#16
+y = 65535#16
+z = 65534#16
+[Meta.Tactic.bv] ❌️ Preprocessing goal
+  [Meta.Tactic.bv] ✅️ Collected initial hypotheses
+    [Meta.Tactic.bv] ¬¬x + y = z
+  [Meta.Tactic.bv] Running preprocessing pipeline
+  [Meta.Tactic.bv] ❌️ Running pass: typeAnalysis
+    [Meta.Tactic.bv] Type analysis found structures: []
+    [Meta.Tactic.bv] Type analysis found enums: []
+    [Meta.Tactic.bv] Type analysis found matchers: []
+  [Meta.Tactic.bv] ❌️ Running pass: reductionPass
+  [Meta.Tactic.bv] ❌️ Running pass: structures
+  [Meta.Tactic.bv] ❌️ Running pass: enums
+  [Meta.Tactic.bv] ❌️ Running pass: intToBitVec
+  [Meta.Tactic.bv] ❌️ Running pass: rewriteRules
+    [Meta.Tactic.bv] ¬¬x + y = z  ==>  (x + y == z) = true
+    [Meta.Tactic.bv] ✅️ rewriteRules simproc statistics:
+  [Meta.Tactic.bv] ❌️ Running pass: andFlattening
+  [Meta.Tactic.bv] ❌️ Running pass: embeddedConstraintSubstitution
+    [Meta.Tactic.bv] Chose min depth at: 12
+  [Meta.Tactic.bv] Rerunning pipeline
+  [Meta.Tactic.bv] ❌️ Running pass: rewriteRules
+    [Meta.Tactic.bv] ✅️ rewriteRules simproc statistics:
+  [Meta.Tactic.bv] ❌️ Running pass: andFlattening
+  [Meta.Tactic.bv] ❌️ Running pass: embeddedConstraintSubstitution
+    [Meta.Tactic.bv] Chose min depth at: 12
+  [Meta.Tactic.bv] Pipeline reached a fixpoint
+[Meta.Tactic.bv] ✅️ Reflecting goal into BVLogicalExpr
+  [Meta.Tactic.bv] New atom of width 16, synthetic? false: x
+  [Meta.Tactic.bv] New atom of width 16, synthetic? false: y
+  [Meta.Tactic.bv] New atom of width 16, synthetic? false: z
+[Meta.Tactic.bv] Reflected bv logical expression: ((var0 + var1) == var2)
+[Meta.Tactic.bv] ✅️ Preparing LRAT reflection term
+  [Meta.Tactic.bv] ✅️ Bitblasting BVLogicalExpr to AIG
+  [Meta.Tactic.bv] AIG has 220 nodes.
+experiments/bitblast-size/BitblastSize.lean:6:46: error: The prover found a counterexample, consider the following assignment:
+x = 65535#16
+y = 65535#16
+z = 1#16
+[Meta.Tactic.bv] ❌️ Preprocessing goal
+  [Meta.Tactic.bv] ✅️ Collected initial hypotheses
+    [Meta.Tactic.bv] ¬¬x * y = z
+  [Meta.Tactic.bv] Running preprocessing pipeline
+  [Meta.Tactic.bv] ❌️ Running pass: typeAnalysis
+    [Meta.Tactic.bv] Type analysis found structures: []
+    [Meta.Tactic.bv] Type analysis found enums: []
+    [Meta.Tactic.bv] Type analysis found matchers: []
+  [Meta.Tactic.bv] ❌️ Running pass: reductionPass
+  [Meta.Tactic.bv] ❌️ Running pass: structures
+  [Meta.Tactic.bv] ❌️ Running pass: enums
+  [Meta.Tactic.bv] ❌️ Running pass: intToBitVec
+  [Meta.Tactic.bv] ❌️ Running pass: rewriteRules
+    [Meta.Tactic.bv] ¬¬x * y = z  ==>  (x * y == z) = true
+    [Meta.Tactic.bv] ✅️ rewriteRules simproc statistics:
+  [Meta.Tactic.bv] ❌️ Running pass: andFlattening
+  [Meta.Tactic.bv] ❌️ Running pass: embeddedConstraintSubstitution
+    [Meta.Tactic.bv] Chose min depth at: 12
+  [Meta.Tactic.bv] Rerunning pipeline
+  [Meta.Tactic.bv] ❌️ Running pass: rewriteRules
+    [Meta.Tactic.bv] ✅️ rewriteRules simproc statistics:
+  [Meta.Tactic.bv] ❌️ Running pass: andFlattening
+  [Meta.Tactic.bv] ❌️ Running pass: embeddedConstraintSubstitution
+    [Meta.Tactic.bv] Chose min depth at: 12
+  [Meta.Tactic.bv] Pipeline reached a fixpoint
+[Meta.Tactic.bv] ✅️ Reflecting goal into BVLogicalExpr
+  [Meta.Tactic.bv] New atom of width 16, synthetic? false: x
+  [Meta.Tactic.bv] New atom of width 16, synthetic? false: y
+  [Meta.Tactic.bv] New atom of width 16, synthetic? false: z
+[Meta.Tactic.bv] Reflected bv logical expression: ((var0 * var1) == var2)
+[Meta.Tactic.bv] ✅️ Preparing LRAT reflection term
+  [Meta.Tactic.bv] ✅️ Bitblasting BVLogicalExpr to AIG
+  [Meta.Tactic.bv] AIG has 1628 nodes.
+experiments/bitblast-size/BitblastSize.lean:7:46: error: The prover found a counterexample, consider the following assignment:
+x = 4294967295#32
+y = 4294967295#32
+z = 4294967294#32
+[Meta.Tactic.bv] ❌️ Preprocessing goal
+  [Meta.Tactic.bv] ✅️ Collected initial hypotheses
+    [Meta.Tactic.bv] ¬¬x + y = z
+  [Meta.Tactic.bv] Running preprocessing pipeline
+  [Meta.Tactic.bv] ❌️ Running pass: typeAnalysis
+    [Meta.Tactic.bv] Type analysis found structures: []
+    [Meta.Tactic.bv] Type analysis found enums: []
+    [Meta.Tactic.bv] Type analysis found matchers: []
+  [Meta.Tactic.bv] ❌️ Running pass: reductionPass
+  [Meta.Tactic.bv] ❌️ Running pass: structures
+  [Meta.Tactic.bv] ❌️ Running pass: enums
+  [Meta.Tactic.bv] ❌️ Running pass: intToBitVec
+  [Meta.Tactic.bv] ❌️ Running pass: rewriteRules
+    [Meta.Tactic.bv] ¬¬x + y = z  ==>  (x + y == z) = true
+    [Meta.Tactic.bv] ✅️ rewriteRules simproc statistics:
+  [Meta.Tactic.bv] ❌️ Running pass: andFlattening
+  [Meta.Tactic.bv] ❌️ Running pass: embeddedConstraintSubstitution
+    [Meta.Tactic.bv] Chose min depth at: 12
+  [Meta.Tactic.bv] Rerunning pipeline
+  [Meta.Tactic.bv] ❌️ Running pass: rewriteRules
+    [Meta.Tactic.bv] ✅️ rewriteRules simproc statistics:
+  [Meta.Tactic.bv] ❌️ Running pass: andFlattening
+  [Meta.Tactic.bv] ❌️ Running pass: embeddedConstraintSubstitution
+    [Meta.Tactic.bv] Chose min depth at: 12
+  [Meta.Tactic.bv] Pipeline reached a fixpoint
+[Meta.Tactic.bv] ✅️ Reflecting goal into BVLogicalExpr
+  [Meta.Tactic.bv] New atom of width 32, synthetic? false: x
+  [Meta.Tactic.bv] New atom of width 32, synthetic? false: y
+  [Meta.Tactic.bv] New atom of width 32, synthetic? false: z
+[Meta.Tactic.bv] Reflected bv logical expression: ((var0 + var1) == var2)
+[Meta.Tactic.bv] ✅️ Preparing LRAT reflection term
+  [Meta.Tactic.bv] ✅️ Bitblasting BVLogicalExpr to AIG
+  [Meta.Tactic.bv] AIG has 444 nodes.
+experiments/bitblast-size/BitblastSize.lean:8:46: error: The prover found a counterexample, consider the following assignment:
+x = 4294967295#32
+y = 4294967295#32
+z = 1#32
+[Meta.Tactic.bv] ❌️ Preprocessing goal
+  [Meta.Tactic.bv] ✅️ Collected initial hypotheses
+    [Meta.Tactic.bv] ¬¬x * y = z
+  [Meta.Tactic.bv] Running preprocessing pipeline
+  [Meta.Tactic.bv] ❌️ Running pass: typeAnalysis
+    [Meta.Tactic.bv] Type analysis found structures: []
+    [Meta.Tactic.bv] Type analysis found enums: []
+    [Meta.Tactic.bv] Type analysis found matchers: []
+  [Meta.Tactic.bv] ❌️ Running pass: reductionPass
+  [Meta.Tactic.bv] ❌️ Running pass: structures
+  [Meta.Tactic.bv] ❌️ Running pass: enums
+  [Meta.Tactic.bv] ❌️ Running pass: intToBitVec
+  [Meta.Tactic.bv] ❌️ Running pass: rewriteRules
+    [Meta.Tactic.bv] ¬¬x * y = z  ==>  (x * y == z) = true
+    [Meta.Tactic.bv] ✅️ rewriteRules simproc statistics:
+  [Meta.Tactic.bv] ❌️ Running pass: andFlattening
+  [Meta.Tactic.bv] ❌️ Running pass: embeddedConstraintSubstitution
+    [Meta.Tactic.bv] Chose min depth at: 12
+  [Meta.Tactic.bv] Rerunning pipeline
+  [Meta.Tactic.bv] ❌️ Running pass: rewriteRules
+    [Meta.Tactic.bv] ✅️ rewriteRules simproc statistics:
+  [Meta.Tactic.bv] ❌️ Running pass: andFlattening
+  [Meta.Tactic.bv] ❌️ Running pass: embeddedConstraintSubstitution
+    [Meta.Tactic.bv] Chose min depth at: 12
+  [Meta.Tactic.bv] Pipeline reached a fixpoint
+[Meta.Tactic.bv] ✅️ Reflecting goal into BVLogicalExpr
+  [Meta.Tactic.bv] New atom of width 32, synthetic? false: x
+  [Meta.Tactic.bv] New atom of width 32, synthetic? false: y
+  [Meta.Tactic.bv] New atom of width 32, synthetic? false: z
+[Meta.Tactic.bv] Reflected bv logical expression: ((var0 * var1) == var2)
+[Meta.Tactic.bv] ✅️ Preparing LRAT reflection term
+  [Meta.Tactic.bv] ✅️ Bitblasting BVLogicalExpr to AIG
+  [Meta.Tactic.bv] AIG has 6580 nodes.
+experiments/bitblast-size/BitblastSize.lean:9:46: error: The prover found a counterexample, consider the following assignment:
+x = 18446744073709551615#64
+y = 18446744073709551615#64
+z = 18446744073709551614#64
+[Meta.Tactic.bv] ❌️ Preprocessing goal
+  [Meta.Tactic.bv] ✅️ Collected initial hypotheses
+    [Meta.Tactic.bv] ¬¬x + y = z
+  [Meta.Tactic.bv] Running preprocessing pipeline
+  [Meta.Tactic.bv] ❌️ Running pass: typeAnalysis
+    [Meta.Tactic.bv] Type analysis found structures: []
+    [Meta.Tactic.bv] Type analysis found enums: []
+    [Meta.Tactic.bv] Type analysis found matchers: []
+  [Meta.Tactic.bv] ❌️ Running pass: reductionPass
+  [Meta.Tactic.bv] ❌️ Running pass: structures
+  [Meta.Tactic.bv] ❌️ Running pass: enums
+  [Meta.Tactic.bv] ❌️ Running pass: intToBitVec
+  [Meta.Tactic.bv] ❌️ Running pass: rewriteRules
+    [Meta.Tactic.bv] ¬¬x + y = z  ==>  (x + y == z) = true
+    [Meta.Tactic.bv] ✅️ rewriteRules simproc statistics:
+  [Meta.Tactic.bv] ❌️ Running pass: andFlattening
+  [Meta.Tactic.bv] ❌️ Running pass: embeddedConstraintSubstitution
+    [Meta.Tactic.bv] Chose min depth at: 12
+  [Meta.Tactic.bv] Rerunning pipeline
+  [Meta.Tactic.bv] ❌️ Running pass: rewriteRules
+    [Meta.Tactic.bv] ✅️ rewriteRules simproc statistics:
+  [Meta.Tactic.bv] ❌️ Running pass: andFlattening
+  [Meta.Tactic.bv] ❌️ Running pass: embeddedConstraintSubstitution
+    [Meta.Tactic.bv] Chose min depth at: 12
+  [Meta.Tactic.bv] Pipeline reached a fixpoint
+[Meta.Tactic.bv] ✅️ Reflecting goal into BVLogicalExpr
+  [Meta.Tactic.bv] New atom of width 64, synthetic? false: x
+  [Meta.Tactic.bv] New atom of width 64, synthetic? false: y
+  [Meta.Tactic.bv] New atom of width 64, synthetic? false: z
+[Meta.Tactic.bv] Reflected bv logical expression: ((var0 + var1) == var2)
+[Meta.Tactic.bv] ✅️ Preparing LRAT reflection term
+  [Meta.Tactic.bv] ✅️ Bitblasting BVLogicalExpr to AIG
+  [Meta.Tactic.bv] AIG has 892 nodes.
+experiments/bitblast-size/BitblastSize.lean:10:46: error: The prover found a counterexample, consider the following assignment:
+x = 18446744073709551615#64
+y = 18446744073709551615#64
+z = 1#64
+[Meta.Tactic.bv] ❌️ Preprocessing goal
+  [Meta.Tactic.bv] ✅️ Collected initial hypotheses
+    [Meta.Tactic.bv] ¬¬x * y = z
+  [Meta.Tactic.bv] Running preprocessing pipeline
+  [Meta.Tactic.bv] ❌️ Running pass: typeAnalysis
+    [Meta.Tactic.bv] Type analysis found structures: []
+    [Meta.Tactic.bv] Type analysis found enums: []
+    [Meta.Tactic.bv] Type analysis found matchers: []
+  [Meta.Tactic.bv] ❌️ Running pass: reductionPass
+  [Meta.Tactic.bv] ❌️ Running pass: structures
+  [Meta.Tactic.bv] ❌️ Running pass: enums
+  [Meta.Tactic.bv] ❌️ Running pass: intToBitVec
+  [Meta.Tactic.bv] ❌️ Running pass: rewriteRules
+    [Meta.Tactic.bv] ¬¬x * y = z  ==>  (x * y == z) = true
+    [Meta.Tactic.bv] ✅️ rewriteRules simproc statistics:
+  [Meta.Tactic.bv] ❌️ Running pass: andFlattening
+  [Meta.Tactic.bv] ❌️ Running pass: embeddedConstraintSubstitution
+    [Meta.Tactic.bv] Chose min depth at: 12
+  [Meta.Tactic.bv] Rerunning pipeline
+  [Meta.Tactic.bv] ❌️ Running pass: rewriteRules
+    [Meta.Tactic.bv] ✅️ rewriteRules simproc statistics:
+  [Meta.Tactic.bv] ❌️ Running pass: andFlattening
+  [Meta.Tactic.bv] ❌️ Running pass: embeddedConstraintSubstitution
+    [Meta.Tactic.bv] Chose min depth at: 12
+  [Meta.Tactic.bv] Pipeline reached a fixpoint
+[Meta.Tactic.bv] ✅️ Reflecting goal into BVLogicalExpr
+  [Meta.Tactic.bv] New atom of width 64, synthetic? false: x
+  [Meta.Tactic.bv] New atom of width 64, synthetic? false: y
+  [Meta.Tactic.bv] New atom of width 64, synthetic? false: z
+[Meta.Tactic.bv] Reflected bv logical expression: ((var0 * var1) == var2)
+[Meta.Tactic.bv] ✅️ Preparing LRAT reflection term
+  [Meta.Tactic.bv] ✅️ Bitblasting BVLogicalExpr to AIG
+  [Meta.Tactic.bv] AIG has 26468 nodes.

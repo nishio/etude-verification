@@ -1,0 +1,5 @@
+(declare-datatypes ((Opt 0)) (((none) (some (val Int)))))
+(declare-const o Opt)
+(assert (not (= o none)))
+(assert (not ((_ is some) o)))
+(check-sat)

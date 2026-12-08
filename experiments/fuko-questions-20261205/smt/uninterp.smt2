@@ -1,0 +1,10 @@
+; x < y かつ「x < y + 0 ではない」。< も + も 0 も、意味を決めない記号として扱う
+(declare-sort U 0)
+(declare-fun lt (U U) Bool)
+(declare-fun plus (U U) U)
+(declare-const zero U)
+(declare-const x U) (declare-const y U)
+(assert (lt x y))
+(assert (not (lt x (plus y zero))))
+(check-sat)
+(get-model)

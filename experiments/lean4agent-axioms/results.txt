@@ -1,0 +1,3 @@
+'AgenticKernel.false_from_external' depends on axioms: [propext, trustExternalVerification]
+'AgenticKernel.false_from_llm' depends on axioms: [propext, trustLLMVerification, Classical.choice, Quot.sound]
+'AgenticKernel.false_from_llmExec' depends on axioms: [llmExecAxiom]

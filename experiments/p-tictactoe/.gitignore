@@ -1,0 +1,7 @@
+.dotnet/
+.tools/
+PGenerated/
+PCheckerOutput/
+obj/
+bin/
+__pycache__/

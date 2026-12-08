@@ -1,0 +1,3 @@
+'zero_ne_one'' does not depend on any axioms
+'czero_ne_cone' does not depend on any axioms
+@PNat.rec : ∀ {motive : PNat → Prop}, motive PNat.z → (∀ (a : PNat), motive a → motive ⋯) → ∀ (t : PNat), motive t

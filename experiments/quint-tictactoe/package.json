@@ -1,0 +1,7 @@
+{
+  "private": true,
+  "description": "三目並べを Quint で書いて、Lean の仕様と同じ変異を試す",
+  "devDependencies": {
+    "@informalsystems/quint": "0.34.0"
+  }
+}

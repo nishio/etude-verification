@@ -1,0 +1,7 @@
+.dotnet/
+.tools/
+.venv/
+__pycache__/
+*.dll
+obj/
+bin/
