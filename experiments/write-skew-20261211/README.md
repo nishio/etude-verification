@@ -21,6 +21,13 @@ Berenson ら「A Critique of ANSI SQL Isolation Levels」（SIGMOD 1995、https:
   - `si_write_skew`: SI で、H5 の 4 歩（T2 開始、T1 開始、T1 確定、T2 確定）で x + y = −80 に着く
   - `ser_can_write`: ser でも引いて書く確定が起きる（`ser_safe` が空でないことの確かめ）
   - `#print axioms` は 5 本とも `propext` と `Quot.sound` だけ
+- `Serializable.lean`（2026-12-12）: `WriteSkew.lean` を import して、直列化可能性そのものを証明する
+  - 定義 `Serializable`: 確定したトランザクションの列 order があって、(1) 確定したものがちょうど 1 回ずつ並び、(2) i 番目が読んだ写しは前の i 個を 1 つずつ実行した後の値と同じで、(3) 確定した値は order の全部を 1 つずつ実行した後の値と同じ。1 つずつ実行する 1 歩 `serialStep` は「今の値を読み、引いても正なら受け持ちから引く」
+  - `serializable_reach`: 確定のときに全部の値を調べる検査なら、到達できる全部の状態が直列化可能（順は確定した順）。`ser_serializable`・`promote_serializable` はその場合
+  - `si_not_serializable`: SI の H5 の 4 歩で着く状態は直列化可能でない（1 つずつ実行すれば x + y は正のままなので）
+  - `ser_safe'`: 直列化可能から x + y > 0 が出る（`ser_safe` の別の証明）
+  - `#print axioms` は 4 本とも `propext` と `Quot.sound` だけ
+  - 動かし方: `lean -o WriteSkew.olean WriteSkew.lean && LEAN_PATH=. lean Serializable.lean`
 - `repaired/`: 変異で定理は真のまま落ちた 6 件の証明を直したもの（変異ごとに 1 ファイル、2026-12-11）
   - `WriteSkew_no_rule_check.lean`（写しで決まりを確かめずに引く）: `si_write_skew` に渡す証拠 `w3` を `trivial` にする 1 語の直し
   - `WriteSkew_promote_lastwrite.lean`（格上げした値の番号を進めず、受け持ちだけを調べる）: `inv_step` を受け持ちだけを書く検査についての形にして `ser_safe`、`promote_safe` は不変条件を使わず「書いた後の値は写しから引いたものそのもの」で示した
