@@ -56,7 +56,9 @@ def tlc(src: str, invariant: str | None, deadlock_check: bool) -> tuple:
         (Path(d) / "TicTacToe.tla").write_text(src)
         cfg = "INIT Init\nNEXT Next\n" + (f"INVARIANT {invariant}\n" if invariant else "")
         (Path(d) / "TicTacToe.cfg").write_text(cfg)
-        cmd = ["java", "-XX:+UseParallelGC", "-cp", str(JAR), "tlc2.TLC", "-workers", "1",
+        # TLC は標準モジュール（Integers.tla など）を java.io.tmpdir に書き出して読む。並列で共有の /tmp を使うと
+        # 別の TLC が書いている途中のファイルを読み、構文解析が NullPointerException で落ちることがあったので、回ごとに分ける
+        cmd = ["java", "-XX:+UseParallelGC", f"-Djava.io.tmpdir={d}", "-cp", str(JAR), "tlc2.TLC", "-workers", "1",
                "-metadir", str(Path(d) / "states"), "-config", "TicTacToe.cfg"]
         if not deadlock_check:
             cmd.append("-deadlock")
