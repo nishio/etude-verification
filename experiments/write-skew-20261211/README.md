@@ -21,6 +21,11 @@ Berenson ら「A Critique of ANSI SQL Isolation Levels」（SIGMOD 1995、https:
   - `si_write_skew`: SI で、H5 の 4 歩（T2 開始、T1 開始、T1 確定、T2 確定）で x + y = −80 に着く
   - `ser_can_write`: ser でも引いて書く確定が起きる（`ser_safe` が空でないことの確かめ）
   - `#print axioms` は 5 本とも `propext` と `Quot.sound` だけ
+- `repaired/`: 変異で定理は真のまま落ちた 6 件の証明を直したもの（変異ごとに 1 ファイル、2026-12-11）
+  - `WriteSkew_no_rule_check.lean`（写しで決まりを確かめずに引く）: `si_write_skew` に渡す証拠 `w3` を `trivial` にする 1 語の直し
+  - `WriteSkew_promote_lastwrite.lean`（格上げした値の番号を進めず、受け持ちだけを調べる）: `inv_step` を受け持ちだけを書く検査についての形にして `ser_safe`、`promote_safe` は不変条件を使わず「書いた後の値は写しから引いたものそのもの」で示した
+  - `WriteSkew_si_no_check.lean`（si で何も調べない）: `inv_step` が全部の検査に使っていた「書く値は確定のときに調べる」を前提 `hsub` にして `ser_safe`・`promote_safe`、`si_write_skew` は 2 行消した
+  - 偽の定理だけが `sorry` のまま（`#print axioms` で `sorryAx` が出るのはそれだけ）
 - `run.py`: 両方に同じ 4 つの変異を入れて、Quint（TLC で全部の状態）と Lean（sorry なしで通るか）を調べ、`results.md` に書く
 
 ## 動かし方
@@ -36,5 +41,5 @@ python3 run.py              # 5 通り × (Quint 12 + Lean 1)、8 分ほど
 
 - 変異なし: Quint の `si` は `sumPositive` で反例（H5 と同じ並び、和 −80）を出し、`ser`・`promote` は通る（H5 の世界で 14 状態、3 トランザクションの世界で 83 状態）。`noLostUpdate` は 3 つとも通る。Lean の 5 本も通る
 - `noWrite`（書き込みのある確定が起きない）は 6 つのモジュールとも反例が出る。通った結果は「何も書けないから」ではない
-- 変異の表は `results.md`。Lean の「通らない」11 件のうち、定理が偽になったのは 5 件（ser を SI と同じ検査にしたときの `ser_safe`、決まりを確かめずに引くときの `ser_safe`・`promote_safe`、格上げを壊したときと si で何も調べないときの `no_lost_update`）。残る 6 件は定理は真のまま、証明の筋道が切れたか、3 つの検査に共通の補題 `inv_step` に巻き込まれたもの
+- 変異の表は `results.md`。Lean の「通らない」11 件のうち、定理が偽になったのは 5 件（ser を SI と同じ検査にしたときの `ser_safe`、決まりを確かめずに引くときの `ser_safe`・`promote_safe`、格上げを壊したときと si で何も調べないときの `no_lost_update`）。残る 6 件は定理は真のまま、証明の筋道が切れたか、3 つの検査に共通の補題 `inv_step` に巻き込まれたもの。6 件とも証明を直して通した（`repaired/`）
 - Quint の H5 の世界（`si`）は「si で何も調べない」の更新の消失を見逃した。T1 と T2 は別々の値を書くので、更新の消失が起きえない世界だった。T3 を足した `si3` では反例が出る
