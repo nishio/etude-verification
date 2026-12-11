@@ -1,6 +1,7 @@
 """writeskew.qnt と WriteSkew.lean に同じ変異を入れ、Quint（TLC で全部の状態）と Lean（証明が通るか）で調べる。
 
 使い方: python3 run.py   （npm install で Quint 0.35.0、Java 21、lean 4.36.0 が要る）
+Lean は WriteSkew.lean の 5 本と、それを import する Serializable.lean の 3 本・Dsg.lean の 3 本（2026-12-12 に足した）を見る。
 結果は results.md に書く。
 """
 import subprocess
@@ -11,6 +12,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 QNT = (HERE / "writeskew.qnt").read_text()
 LEAN = (HERE / "WriteSkew.lean").read_text()
+SER = (HERE / "Serializable.lean").read_text()  # WriteSkew を import する。変異は WriteSkew の側にだけ入れる
+DSG = (HERE / "Dsg.lean").read_text()  # 同じく WriteSkew を import する
 QUINT = HERE / "node_modules" / ".bin" / "quint"
 
 
@@ -48,7 +51,9 @@ MUTANTS = [
 ]
 
 CHECKS = [(m, i) for m in ["si", "ser", "promote", "si3", "ser3", "promote3"] for i in ["sumPositive", "noLostUpdate"]]
-LEAN_THMS = ["no_lost_update", "ser_safe", "promote_safe", "si_write_skew", "ser_can_write"]
+LEAN_THMS = ["no_lost_update", "ser_safe", "promote_safe", "si_write_skew", "ser_can_write",
+             "ser_serializable", "promote_serializable", "si_not_serializable",
+             "ser_dsg_acyclic", "promote_dsg_acyclic", "si_dsg_cycle"]
 
 
 def run_quint(src, main, inv):
@@ -71,6 +76,10 @@ def run_lean(src):
     with tempfile.TemporaryDirectory() as d:
         p = Path(d) / "WriteSkew.lean"
         p.write_text(src)
+        # 変異を入れた WriteSkew.lean は証明が通らず .olean ができないので、import をやめて 3 つを 1 つのファイルにつなぐ
+        # （証明が通らない所は sorry 扱いで先に進むので、後ろのファイルの定理も調べられる）
+        whole = src + "\n" + SER.replace("import WriteSkew\n", "") + "\n" + DSG.replace("import WriteSkew\n", "")
+        p.write_text(whole)
         r = subprocess.run(["lean", str(p)], capture_output=True, text=True, timeout=600)
         out = r.stdout + r.stderr
         res = {}
