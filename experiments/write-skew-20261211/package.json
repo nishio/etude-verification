@@ -1,0 +1,7 @@
+{
+  "private": true,
+  "description": "write skew（Berenson ら 1995 の H5）を Quint で書き、SI と直列化可能の検査で比べる",
+  "devDependencies": {
+    "@informalsystems/quint": "0.35.0"
+  }
+}
