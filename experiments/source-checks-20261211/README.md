@@ -19,6 +19,7 @@
 | | `Rev.lean` | 手続き的 reverse を `vcgen` で、と契約の構文で | どちらも補題なしで通る |
 | | `IdRun.lean` | 戻り値を `Nat` にして `Id.run do` で書いた関数に `ensures` を付ける | `failed to synthesize WP Nat Nat Prop` |
 | `kernel-bypass/` | `B.lean` | `@[implemented_by]` で証明と実行がずれる、`partial_fixpoint` の関数についての証明 | `missing_nil` は公理なしで通り、`#eval` は `["本人確認"]` |
+| | `guard.lean` | `#guard` は実行するコードを見る。`implemented_by` で実行時だけ `true` にした `flag` | `#guard flag` は通り、`decide` は「proved that the proposition flag = true is false」で落ちる |
 | | `C.lean` | `addDeclWithoutChecking` で検査を飛ばした `False` の定理 | `'oops' does not depend on any axioms`（`leanchecker` は拒む、subagent が確かめた） |
 | `knaster/` | `inductive_fixpoint.lean` | `inductive_fixpoint` の帰納法、`Reachable.rec` との公理の違い、厳密に正でない定義 | `ReachF.induct` は Classical.choice に依存、`Reachable.rec` は依存しない。`inductive NN` はカーネルが拒み、`inductive_fixpoint` の `NN2` は通る |
 | | `A.lean`〜`H.lean` | subagent の点検ファイル（auto-bound の罠、依存版の rec、同値、負の出現、超限） | D.lean の 14 行目（`inferInstance` の確かめ）と 29 行目（`Bad` が単調でないと拒まれる）がエラー、E.lean は `NN` の拒み |
