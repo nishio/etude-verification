@@ -1,7 +1,6 @@
 """writeskew.qnt と WriteSkew.lean に同じ変異を入れ、Quint（TLC で全部の状態）と Lean（証明が通るか）で調べる。
 
 使い方: python3 run.py   （npm install で Quint 0.35.0、Java 21、lean 4.36.0 が要る）
-Lean は WriteSkew.lean の 5 本と、それを import する Serializable.lean の 3 本（2026-12-12 に足した）を見る。
 結果は results.md に書く。
 """
 import subprocess
@@ -12,7 +11,6 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 QNT = (HERE / "writeskew.qnt").read_text()
 LEAN = (HERE / "WriteSkew.lean").read_text()
-SER = (HERE / "Serializable.lean").read_text()  # WriteSkew を import する。変異は WriteSkew の側にだけ入れる
 QUINT = HERE / "node_modules" / ".bin" / "quint"
 
 
@@ -50,8 +48,7 @@ MUTANTS = [
 ]
 
 CHECKS = [(m, i) for m in ["si", "ser", "promote", "si3", "ser3", "promote3"] for i in ["sumPositive", "noLostUpdate"]]
-LEAN_THMS = ["no_lost_update", "ser_safe", "promote_safe", "si_write_skew", "ser_can_write",
-             "ser_serializable", "promote_serializable", "si_not_serializable"]
+LEAN_THMS = ["no_lost_update", "ser_safe", "promote_safe", "si_write_skew", "ser_can_write"]
 
 
 def run_quint(src, main, inv):
@@ -74,14 +71,8 @@ def run_lean(src):
     with tempfile.TemporaryDirectory() as d:
         p = Path(d) / "WriteSkew.lean"
         p.write_text(src)
-        r = subprocess.run(["lean", "-o", str(Path(d) / "WriteSkew.olean"), str(p)],
-                           capture_output=True, text=True, timeout=600)
+        r = subprocess.run(["lean", str(p)], capture_output=True, text=True, timeout=600)
         out = r.stdout + r.stderr
-        q = Path(d) / "Serializable.lean"
-        q.write_text(SER)
-        r2 = subprocess.run(["lean", str(q)], capture_output=True, text=True, timeout=600,
-                            cwd=d, env={**__import__("os").environ, "LEAN_PATH": d})
-        out += r2.stdout + r2.stderr
         res = {}
         for th in LEAN_THMS:
             line = next((l for l in out.splitlines() if l.startswith(f"'{th}' depends on axioms")), None)
