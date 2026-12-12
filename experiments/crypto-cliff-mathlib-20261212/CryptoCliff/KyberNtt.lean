@@ -43,7 +43,7 @@ theorem idx (p L j : ℕ) (hj : j < 2 * L) : (2 * p * L + j) % (2 * L) = j ∧ (
   rw [h, Nat.mul_add_mod, Nat.mod_eq_of_lt (by omega), Nat.mul_add_div (by omega), Nat.div_eq_of_lt (by omega)]
   simp
 
-/-- 蝶の前半: x^L = z なら、前半の L 個を評価した値は、もとの 2L 個を評価した値に等しい。 -/
+/-- バタフライ演算の前半: x^L = z なら、前半の L 個を評価した値は、もとの 2L 個を評価した値に等しい。 -/
 theorem butterfly_lo (z : ℕ → R) (L p : ℕ) (f : ℕ → R) (x : S) (hx : x ^ L = algebraMap R S (z p)) :
     ev (layer z L f) (2 * p * L) L x = ev f (2 * p * L) (2 * L) x := by
   unfold ev
@@ -57,7 +57,7 @@ theorem butterfly_lo (z : ℕ → R) (L p : ℕ) (f : ℕ → R) (x : S) (hx : x
   rw [show 2 * p * L + (L + j) = 2 * p * L + j + L by ring]
   ring
 
-/-- 蝶の後半: x^L = −z なら、後半の L 個を評価した値は、もとの 2L 個を評価した値に等しい。 -/
+/-- バタフライ演算の後半: x^L = −z なら、後半の L 個を評価した値は、もとの 2L 個を評価した値に等しい。 -/
 theorem butterfly_hi (z : ℕ → R) (L p : ℕ) (f : ℕ → R) (x : S) (hx : x ^ L = - algebraMap R S (z p)) :
     ev (layer z L f) ((2 * p + 1) * L) L x = ev f (2 * p * L) (2 * L) x := by
   unfold ev
