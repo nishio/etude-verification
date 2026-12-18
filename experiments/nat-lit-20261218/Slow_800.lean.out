@@ -1,0 +1,6 @@
+experiments/nat-lit-20261218/Slow_800.lean:5:34: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+experiments/nat-lit-20261218/Slow_800.lean:6:31: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information

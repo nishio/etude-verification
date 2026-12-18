@@ -1,0 +1,9 @@
+inductive Nat : Type
+number of parameters: 0
+constructors:
+Nat.zero : Nat
+Nat.succ : Nat → Nat
+@OfNat.ofNat.{0} Nat (nat_lit 5) (instOfNatNat (nat_lit 5)) : Nat
+@[instance_reducible] def instOfNatNat : (n : Nat) → OfNat Nat n :=
+fun n => { ofNat := n }
+1606938044258990275541962092341162602522202993782792835301376
