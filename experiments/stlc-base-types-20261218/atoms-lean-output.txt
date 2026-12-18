@@ -1,0 +1,20 @@
+Atoms.lean:10:67: error: Application type mismatch: The last
+  x
+argument has type
+  A
+but is expected to have type
+  B
+in the application
+  f x x
+Atoms.lean:11:63: error: Type mismatch
+  g x
+has type
+  B
+but is expected to have type
+  C
+Atoms.lean:20:58: error: Type mismatch
+  s_ok
+has type
+  (A → B → C) → (A → B) → A → C
+but is expected to have type
+  (P → Q → R) → (P → Q) → P → R
