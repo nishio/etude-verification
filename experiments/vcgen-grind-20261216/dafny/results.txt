@@ -1,0 +1,54 @@
+4.11.0+fcb2042d6d043a2634f0854338c08feeaaaf4ae2
+
+===== dafny verify expo_lemma_auto.dfy
+Dafny program verifier finished with 4 verified, 0 errors
+（終了コード 0）
+
+===== dafny verify expo_lemma_noinduction.dfy
+expo_lemma_noinduction.dfy(8,0): Error: a postcondition could not be proved on this return path
+  |
+8 | {
+  | ^
+expo_lemma_noinduction.dfy(7,24): Related location: this is the postcondition that could not be proved
+  |
+7 |   ensures Pow(x * x, k) == Pow(x, 2 * k)
+  |                         ^^
+Dafny program verifier finished with 3 verified, 1 error
+（終了コード 4）
+
+===== dafny verify expo_nofuel_where.dfy
+expo_nofuel_where.dfy(19,27): Error: assertion might not hold
+   |
+19 |       assert y * Pow(x, e) == Pow(root, n);  // 奇数の枝
+   |                            ^^
+expo_nofuel_where.dfy(22,27): Error: assertion might not hold
+   |
+22 |       assert y * Pow(x, e) == Pow(root, n);  // 偶数の枝
+   |                            ^^
+expo_nofuel_where.dfy(25,2): Error: a postcondition could not be proved on this return path
+   |
+25 |   return y;
+   |   ^^^^^^^^^
+expo_nofuel_where.dfy(8,12): Related location: this is the postcondition that could not be proved
+  |
+8 |   ensures r == Pow(root, n)
+  |             ^^
+Dafny program verifier finished with 1 verified, 3 errors
+（終了コード 4）
+
+===== dafny verify expo_nolemma.dfy
+expo_nolemma.dfy(14,28): Error: this invariant could not be proved to be maintained by the loop
+ Related message: loop invariant violation
+   |
+14 |     invariant y * Pow(x, e) == Pow(root, n)
+   |                             ^^
+Dafny program verifier finished with 1 verified, 1 error
+（終了コード 4）
+
+===== dafny verify expo_nolemma_where.dfy
+expo_nolemma_where.dfy(22,27): Error: assertion might not hold
+   |
+22 |       assert y * Pow(x, e) == Pow(root, n);  // 偶数の枝
+   |                            ^^
+Dafny program verifier finished with 1 verified, 1 error
+（終了コード 4）
