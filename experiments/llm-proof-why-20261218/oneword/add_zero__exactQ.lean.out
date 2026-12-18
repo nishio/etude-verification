@@ -1,0 +1,2 @@
+Try this:
+  [apply] exact Nat.add_eq_left.mpr rfl

@@ -1,0 +1,9 @@
+experiments/llm-proof-why-20261218/induct/wrong_base_only.lean:9:17: error: Tactic `rfl` failed: The left-hand side
+  2 * sumTo (k + 1)
+is not definitionally equal to the right-hand side
+  (k + 1) * (k + 1 + 1)
+
+case succ
+k : Nat
+ih : 2 * sumTo k = k * (k + 1)
+⊢ 2 * sumTo (k + 1) = (k + 1) * (k + 1 + 1)

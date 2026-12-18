@@ -1,0 +1,20 @@
+experiments/llm-proof-why-20261218/oneword/sum_formula__grind.lean:7:2: error: `grind` failed
+case grind
+n : Nat
+h : ¬2 * sumTo n = n * (n + 1)
+⊢ False
+[grind] Goal diagnostics
+  [facts] Asserted facts
+    [prop] ¬2 * sumTo n = n * (n + 1)
+  [eqc] False propositions
+    [prop] 2 * sumTo n = n * (n + 1)
+  [ematch] E-matching patterns
+    [thm] Nat.pow_pos: [@HPow.hPow `[Nat] `[Nat] `[Nat] `[instHPow] #2 #1]
+    [thm] Nat.div_pow_of_pos: [@HPow.hPow `[Nat] `[Nat] `[Nat] `[instHPow] #2 #1]
+  [cutsat] Assignment satisfying linear constraints
+    [assign] n := 0
+    [assign] sumTo n := 0
+    [assign] 「↑n ^ 2」 := 1
+  [ring] Ring `Lean.Grind.Ring.OfSemiring.Q Nat`
+    [diseqs] Disequalities
+      [_] ¬-1 * ↑n ^ 2 + 2 * ↑(sumTo n) + -1 * ↑n = 0

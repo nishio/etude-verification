@@ -1,0 +1,7 @@
+experiments/llm-proof-why-20261218/oneword/sum_formula__rfl.lean:7:2: error: Tactic `rfl` failed: The left-hand side
+  2 * sumTo n✝
+is not definitionally equal to the right-hand side
+  n✝ * (n✝ + 1)
+
+n✝ : Nat
+⊢ 2 * sumTo n✝ = n✝ * (n✝ + 1)

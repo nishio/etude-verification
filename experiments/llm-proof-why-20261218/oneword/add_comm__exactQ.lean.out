@@ -1,0 +1,2 @@
+Try this:
+  [apply] (expose_names; exact Nat.add_comm a b)

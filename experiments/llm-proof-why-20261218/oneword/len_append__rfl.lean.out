@@ -1,0 +1,7 @@
+experiments/llm-proof-why-20261218/oneword/len_append__rfl.lean:7:2: error: Tactic `rfl` failed: The left-hand side
+  (l✝ ++ m✝).length
+is not definitionally equal to the right-hand side
+  l✝.length + m✝.length
+
+l✝ m✝ : List Nat
+⊢ (l✝ ++ m✝).length = l✝.length + m✝.length

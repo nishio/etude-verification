@@ -1,0 +1,8 @@
+experiments/llm-proof-why-20261218/oneword/sum_formula__omega.lean:7:2: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  b ≥ 0
+  a ≥ 0
+  a - 2*b ≥ 1
+where
+ a := ↑n✝ * ↑(n✝ + 1)
+ b := ↑(sumTo n✝)

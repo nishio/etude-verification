@@ -1,0 +1,5 @@
+experiments/llm-proof-why-20261218/induct/ind_simp.lean:5:64: error: unsolved goals
+case succ
+n✝ : Nat
+a✝ : 2 * sumTo n✝ = n✝ * (n✝ + 1)
+⊢ 2 * (n✝ + 1 + sumTo n✝) = (n✝ + 1) * (n✝ + 1 + 1)

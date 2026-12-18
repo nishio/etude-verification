@@ -1,0 +1,7 @@
+experiments/llm-proof-why-20261218/oneword/zero_add__rfl.lean:7:2: error: Tactic `rfl` failed: The left-hand side
+  0 + x✝
+is not definitionally equal to the right-hand side
+  x✝
+
+x✝ : Nat
+⊢ 0 + x✝ = x✝

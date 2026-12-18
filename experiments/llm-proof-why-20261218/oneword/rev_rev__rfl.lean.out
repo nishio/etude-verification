@@ -1,0 +1,7 @@
+experiments/llm-proof-why-20261218/oneword/rev_rev__rfl.lean:7:2: error: Tactic `rfl` failed: The left-hand side
+  l✝.reverse.reverse
+is not definitionally equal to the right-hand side
+  l✝
+
+l✝ : List Nat
+⊢ l✝.reverse.reverse = l✝

@@ -1,0 +1,2 @@
+Try this:
+  [apply] (expose_names; exact Nat.lt_succ_of_le h)

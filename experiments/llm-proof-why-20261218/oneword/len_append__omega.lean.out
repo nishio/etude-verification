@@ -1,0 +1,10 @@
+experiments/llm-proof-why-20261218/oneword/len_append__omega.lean:7:2: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  c ≥ 0
+  b ≥ 0
+  a ≥ 0
+  a + b - c ≥ 1
+where
+ a := ↑l✝.length
+ b := ↑m✝.length
+ c := ↑(l✝ ++ m✝).length

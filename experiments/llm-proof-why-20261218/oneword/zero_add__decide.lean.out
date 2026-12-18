@@ -1,0 +1,4 @@
+experiments/llm-proof-why-20261218/oneword/zero_add__decide.lean:7:2: error: Expected type must not contain free variables
+  0 + x✝ = x✝
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables

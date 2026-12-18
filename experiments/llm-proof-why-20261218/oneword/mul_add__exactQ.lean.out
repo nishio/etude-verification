@@ -1,0 +1,2 @@
+Try this:
+  [apply] (expose_names; exact Nat.mul_add a b c)

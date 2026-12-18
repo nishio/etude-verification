@@ -1,0 +1,2 @@
+Try this:
+  [apply] (expose_names; exact List.reverse_reverse l)
